@@ -1,0 +1,24 @@
+name: pilot_qwen36_mlx
+output_dir: results
+arcade_mode: normal
+environments_dir: environment_files
+games: [ls20, ft09]
+formats: [full_grid, diff, objects, image, agent_encoded]
+baseline_format: full_grid
+seeds: [0]
+max_actions: 10
+context_budget_tokens: 32768
+memory_refill_fraction: 0.6
+workers: 1
+llm:
+  backend: openai
+  base_url: http://127.0.0.1:8080/v1
+  model: mlx-community/Qwen3.6-35B-A3B-4bit
+  api_key_env: LLM_API_KEY
+  temperature: 0.7
+  max_tokens: 1024
+  extra_body:
+    enable_thinking: false
+tokenizer:
+  name: mlx-community/Qwen3.6-35B-A3B-4bit
+  image_tokens: 256

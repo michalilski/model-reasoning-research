@@ -1,0 +1,27 @@
+name: phase1
+output_dir: results
+arcade_mode: normal
+environments_dir: environment_files
+games: [all]
+formats: [full_grid, diff, objects, image, agent_encoded]
+baseline_format: full_grid
+seeds: [0, 1, 2, 3, 4]
+max_actions: 500
+context_budget_tokens: 32768
+memory_refill_fraction: 0.6
+workers: 4
+format_options:
+  diff: {max_changed_cells: 256}
+  objects: {max_objects: 120}
+  image: {scale: 8}
+  agent_encoded: {timeout_s: 5.0, max_chars: 2000}
+llm:
+  backend: openai
+  base_url: http://localhost:8000/v1
+  model: REPLACE-with-served-model-name
+  api_key_env: LLM_API_KEY
+  temperature: 0.7
+  max_tokens: 1024
+tokenizer:
+  name: Qwen/Qwen3-8B
+  image_tokens: 256

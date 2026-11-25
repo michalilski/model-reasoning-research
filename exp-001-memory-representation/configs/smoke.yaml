@@ -1,0 +1,17 @@
+name: smoke
+output_dir: results
+arcade_mode: normal
+environments_dir: environment_files
+games: [ls20, ft09]
+formats: [full_grid, diff, objects, image, agent_encoded]
+baseline_format: full_grid
+seeds: [0, 1]
+max_actions: 15
+context_budget_tokens: 32768
+memory_refill_fraction: 0.6
+workers: 4
+llm:
+  backend: random
+tokenizer:
+  name: Qwen/Qwen3-8B
+  image_tokens: 256
