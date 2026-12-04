@@ -10,7 +10,7 @@ dependencies = [
     "arc-agi>=0.9.10",
     "markdown>=3.11.3",
     "matplotlib>=3.11.2",
-    "numpy>=2.5.5",
+    "numpy>=2.0",
     "openai>=3.55.1",
     "pyyaml>=6.0.3",
     "scipy>=1.18.1",
@@ -24,9 +24,32 @@ dev = [
     "ruff>=0.4",
 ]
 mlx = [
-    "mlx-lm>=0.32.2",
-    "mlx-vlm>=0.8.0",
+    "mlx-lm>=0.32.2; sys_platform == 'darwin'",
+    "mlx-vlm>=0.8.0; sys_platform == 'darwin'",
 ]
+gpu = [
+    "torch>=2.14",
+    "transformers>=5.0",
+    "vllm>=0.34; sys_platform == 'linux' and platform_machine == 'aarch64'",
+]
+
+[tool.uv]
+default-groups = ["dev", "gpu"]
+environments = [
+    "sys_platform == 'darwin'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'linux' and platform_machine == 'aarch64'",
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.setuptools.packages.find]
 where = ["src"]

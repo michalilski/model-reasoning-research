@@ -1,0 +1,5 @@
+# bash --init-file for interactive Slurm shells started by `make dev` / `make gpu-shell`.
+source ~/.bashrc
+source scripts/env.sh
+PS1="[mrr $ARCH \W]\$ "
+echo "Helios $ARCH shell, job $SLURM_JOB_ID. venv: $UV_PROJECT_ENVIRONMENT. Try: make sync test"

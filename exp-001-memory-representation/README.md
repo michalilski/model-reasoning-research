@@ -34,6 +34,9 @@ many steps and the server's prefix cache keeps working.
 
 ## Run
 
+On Helios use the root `Makefile` instead (`make smoke`, `make eval CONFIG=...`); see the
+repository README for the full workflow.
+
 ```bash
 uv sync
 # smoke test: random policy, no model needed

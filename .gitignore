@@ -11,3 +11,4 @@ dist/
 environment_files/
 recordings/
 exp-*/results/
+logs/
